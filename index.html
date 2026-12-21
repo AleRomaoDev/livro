@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Livro</title>
+<style>body{margin:0;height:100vh;display:grid;place-items:center;background:#232a56;color:#fff;font:20px Candara,"Segoe UI",sans-serif;text-align:center;padding:20px;box-sizing:border-box}</style></head><body><p id="m">Abrindo o livro…</p><script>
+(async()=>{const m=document.getElementById('m'),h=location.hash.slice(1);
+if(!h){m.textContent='Este livro é particular. Abra pelo link completo ou pelo QR code.';return}
+let b;try{const r=await fetch('livro.bin');if(!r.ok)throw 0;b=new Uint8Array(await r.arrayBuffer())}catch(e){m.textContent='Não deu para carregar. Confira a internet e abra de novo.';return}
+try{const k=Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const c=await crypto.subtle.importKey('raw',k,'AES-CBC',false,['decrypt']);
+const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-CBC',iv:b.slice(0,16)},c,b.slice(16)));
+if(!t.startsWith('<!DOCTYPE'))throw 0;document.open();document.write(t);document.close()}
+catch(e){m.textContent='Link incompleto. Abra pelo link completo ou pelo QR code.'}})()
+</script></body></html>
